@@ -137,12 +137,19 @@ rsync -avz --progress ~/backups/ user@backup-server:~/moltbot-backups/
 If config is corrupted, restore from backup:
 
 ```bash
-# Stop gateway
-moltbot gateway stop
-
-# Restore config
+# Restore config (gateway keeps running)
 cp ~/backups/latest/.moltbot/moltbot.json ~/.moltbot/
 
-# Restart
+# Restart gateway to apply changes
+moltbot gateway restart
+```
+
+**Note:** If the agent is running this, avoid `gateway stop` as it disconnects the agent. Use `gateway restart` instead (brief interruption with auto-reconnect).
+
+For severe corruption requiring full stop, the **user should run manually**:
+```bash
+# User runs this directly (not via agent):
+moltbot gateway stop
+# ... fix files ...
 moltbot gateway start
 ```
